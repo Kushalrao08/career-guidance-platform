@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCompass | Education & Career Guidance Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Edu<span>Compass</span></div>
+        <nav class="nav">
+            <a href="#tracks">Career Tracks</a>
+            <a href="#quiz">Skill Quiz</a>
+            <a href="#roadmaps">Roadmaps</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="tagline">🏆 Mini-Anveshana 2024 Recognition Project</span>
+            <h1>Discover Your Ideal Educational & Career Path</h1>
+            <p>Empowering students with structured guidance, skill roadmaps, and career insights for tomorrow's technology landscape.</p>
+            
+            <div class="hero-cta">
+                <a href="#quiz" class="btn btn-primary">Take Career Recommendation Quiz</a>
+                <a href="#tracks" class="btn btn-secondary">Browse Career Tracks</a>
+            </div>
+        </section>
+
+        <!-- Career Tracks Section -->
+        <section id="tracks" class="section">
+            <div class="section-title">
+                <h2>Featured Career Pathways</h2>
+                <p>Explore high-demand career trajectories, required degree paths, and skill prerequisites.</p>
+            </div>
+
+            <div class="tracks-grid">
+                <div class="track-card" onclick="showTrackDetails('cs')">
+                    <div class="icon">💻</div>
+                    <h3>Computer Science & Full Stack</h3>
+                    <p>Java, Spring Boot, React, Cloud & Software Engineering.</p>
+                    <span class="link-btn">View Roadmap →</span>
+                </div>
+
+                <div class="track-card" onclick="showTrackDetails('data')">
+                    <div class="icon">📊</div>
+                    <h3>Data Science & AI / ML</h3>
+                    <p>Python, Machine Learning, Analytics, & Data Pipelines.</p>
+                    <span class="link-btn">View Roadmap →</span>
+                </div>
+
+                <div class="track-card" onclick="showTrackDetails('health')">
+                    <div class="icon">🩺</div>
+                    <h3>Healthcare & Medical Tech</h3>
+                    <p>Biomedical Tech, Healthcare Analytics, & Clinical Research.</p>
+                    <span class="link-btn">View Roadmap →</span>
+                </div>
+
+                <div class="track-card" onclick="showTrackDetails('business')">
+                    <div class="icon">📈</div>
+                    <h3>Product & Tech Management</h3>
+                    <p>Agile Methodologies, Product Strategy, & Business Systems.</p>
+                    <span class="link-btn">View Roadmap →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz" class="section quiz-section">
+            <div class="quiz-card">
+                <h2>Quick Career Assessment Quiz</h2>
+                <p>Answer 3 quick questions to discover your best matching career pathway.</p>
+                
+                <div id="quizContainer">
+                    <div class="question-step" id="q1">
+                        <h3>1. What type of problem solving do you enjoy most?</h3>
+                        <div class="options-grid">
+                            <button onclick="answerQuiz(1, 'cs')">Building apps, writing code, & logical design</button>
+                            <button onclick="answerQuiz(1, 'data')">Analyzing data, predicting trends, & statistics</button>
+                            <button onclick="answerQuiz(1, 'health')">Helping human wellness & healthcare innovations</button>
+                            <button onclick="answerQuiz(1, 'business')">Leading teams, strategy, & business planning</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quizResult" class="quiz-result" style="display: none;">
+                    <h3>Recommended Path: <span id="resultTrackTitle">Computer Science & Full Stack</span></h3>
+                    <p id="resultDesc">You possess strong analytical logic and engineering problem-solving aptitude!</p>
+                    <button class="btn btn-primary" onclick="resetQuiz()" style="margin-top: 1rem;">Retake Assessment</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Roadmap Details -->
+    <div class="modal-overlay" id="roadmapModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeRoadmapModal()">&times;</button>
+            <h2 id="modalTrackTitle">Career Roadmap</h2>
+            <div id="modalTrackContent" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
